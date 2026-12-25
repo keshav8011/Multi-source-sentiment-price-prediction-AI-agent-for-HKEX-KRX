@@ -1,0 +1,89 @@
+{
+  "n_labeled_rows": 1045,
+  "n_unique_dates": 108,
+  "n_oos_rows": 870,
+  "sentiment_coverage_pct": 3.062200956937799,
+  "oos_xgboost": {
+    "price_mae": 7200.393456762999,
+    "price_rmse": 22140.40648976258,
+    "price_mape_pct": 2.2730978600298317,
+    "ret_mae_bps": 225.96634924411774,
+    "directional_acc_pct": 50.175029171528585
+  },
+  "oos_naive_baseline": {
+    "price_mae": 6745.836068874666,
+    "price_rmse": 20883.82555293836,
+    "price_mape_pct": 2.1715048306595923,
+    "ret_mae_bps": 215.73810378007497,
+    "directional_acc_pct": 44.827586206896555
+  },
+  "folds": [
+    {
+      "price_mae": 6731.955315504073,
+      "price_rmse": 19721.703338921976,
+      "price_mape_pct": 2.040193175643485,
+      "ret_mae_bps": 201.3346552848816,
+      "directional_acc_pct": 41.714285714285715,
+      "fold": 1,
+      "test_start": "2026-08-20",
+      "test_end": "2026-09-14",
+      "n_rows": 180
+    },
+    {
+      "price_mae": 5384.624248599814,
+      "price_rmse": 16649.60378179254,
+      "price_mape_pct": 1.6895578591280707,
+      "ret_mae_bps": 168.6825416982174,
+      "directional_acc_pct": 61.146496815286625,
+      "fold": 2,
+      "test_start": "2026-09-15",
+      "test_end": "2026-10-08",
+      "n_rows": 160
+    },
+    {
+      "price_mae": 10123.058466511344,
+      "price_rmse": 31761.885331253856,
+      "price_mape_pct": 2.6055581647176753,
+      "ret_mae_bps": 257.65756145119667,
+      "directional_acc_pct": 45.23809523809524,
+      "fold": 3,
+      "test_start": "2026-10-09",
+      "test_end": "2026-11-03",
+      "n_rows": 170
+    },
+    {
+      "price_mae": 8474.515798333416,
+      "price_rmse": 23914.863801441144,
+      "price_mape_pct": 2.982646297171931,
+      "ret_mae_bps": 296.91634699702263,
+      "directional_acc_pct": 53.37078651685393,
+      "fold": 4,
+      "test_start": "2026-11-04",
+      "test_end": "2026-11-27",
+      "n_rows": 180
+    },
+    {
+      "price_mae": 5248.431598945349,
+      "price_rmse": 14465.195522664319,
+      "price_mape_pct": 2.001166042537128,
+      "ret_mae_bps": 200.63646137714386,
+      "directional_acc_pct": 50.27932960893855,
+      "fold": 5,
+      "test_start": "2026-11-30",
+      "test_end": "2026-12-23",
+      "n_rows": 180
+    }
+  ],
+  "top_features": {
+    "body_ret": 0.094200000166893,
+    "is_hkex": 0.09269999712705612,
+    "vol_5d": 0.08349999785423279,
+    "sma20_ratio": 0.08139999955892563,
+    "vol_10d": 0.07530000060796738,
+    "sma5_ratio": 0.07440000027418137,
+    "ret_5d": 0.06750000268220901,
+    "ret_2d": 0.065700002014637,
+    "rsi_14": 0.06520000100135803,
+    "ret_1d": 0.06350000202655792
+  }
+}

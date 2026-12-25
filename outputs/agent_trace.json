@@ -1,0 +1,246 @@
+{
+  "mode": "llm:sarvam-105b",
+  "goal": "Analyze HKEX and KRX retail & news sentiment over the last 10 days, predict n+1 prices with out-of-sample validation, and produce the ranked visual report and executive memo.",
+  "steps": [
+    {
+      "timestamp_utc": "2026-12-25T09:30:13.582799+00:00",
+      "tool": "ingest_market_data",
+      "args": {
+        "use_cache": false
+      },
+      "result": {
+        "mode": "live",
+        "price_rows": 1245,
+        "tickers_per_exchange": {
+          "HKEX": 5,
+          "KRX": 5
+        },
+        "social_posts": 414,
+        "social_sources_observed": [
+          "lihkg",
+          "naver_finance"
+        ],
+        "news_articles": 80
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T09:30:14.421804+00:00",
+      "tool": "engineer_features",
+      "args": {},
+      "result": {
+        "rows": 1245,
+        "columns": 39,
+        "date_min": "2026-06-29",
+        "date_max": "2026-12-24",
+        "sentiment_coverage_pct": 3.13,
+        "has_social_divergence": true
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T09:30:17.772321+00:00",
+      "tool": "train_and_validate_model",
+      "args": {},
+      "result": {
+        "n_splits": 5,
+        "n_oos_rows": 870,
+        "n_unique_dates": 108,
+        "oos_xgboost": {
+          "price_mae": 7200.3935,
+          "price_rmse": 22140.4065,
+          "price_mape_pct": 2.2731,
+          "ret_mae_bps": 225.9663,
+          "directional_acc_pct": 50.175
+        },
+        "oos_baseline": {
+          "price_mae": 6745.8361,
+          "price_rmse": 20883.8256,
+          "price_mape_pct": 2.1715,
+          "ret_mae_bps": 215.7381,
+          "directional_acc_pct": 44.8276
+        },
+        "top_features": {
+          "body_ret": 0.094200000166893,
+          "is_hkex": 0.09269999712705612,
+          "vol_5d": 0.08349999785423279,
+          "sma20_ratio": 0.08139999955892563,
+          "vol_10d": 0.07530000060796738,
+          "sma5_ratio": 0.07440000027418137,
+          "ret_5d": 0.06750000268220901,
+          "ret_2d": 0.065700002014637,
+          "rsi_14": 0.06520000100135803,
+          "ret_1d": 0.06350000202655792
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T09:30:18.875610+00:00",
+      "tool": "generate_visual_report",
+      "args": {},
+      "result": {
+        "report_path": "outputs\\sentiment_report.html",
+        "rankings": [
+          {
+            "exchange": "HKEX",
+            "ticker": "0005.HK",
+            "asset_name": "HSBC Holdings",
+            "price": 123.5,
+            "mentions_10d": 4,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.146,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 115.5,
+            "resistance": 133.1,
+            "pred_close_next": 123.22,
+            "pred_ret_pct": -0.23
+          },
+          {
+            "exchange": "HKEX",
+            "ticker": "1810.HK",
+            "asset_name": "Xiaomi Corp",
+            "price": 25.22,
+            "mentions_10d": 3,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.219,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 23.56,
+            "resistance": 27.84,
+            "pred_close_next": 25.06,
+            "pred_ret_pct": -0.64
+          },
+          {
+            "exchange": "HKEX",
+            "ticker": "0700.HK",
+            "asset_name": "Tencent Holdings",
+            "price": 358.8,
+            "mentions_10d": 3,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.136,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 334.2,
+            "resistance": 368.0,
+            "pred_close_next": 357.07,
+            "pred_ret_pct": -0.48
+          },
+          {
+            "exchange": "HKEX",
+            "ticker": "3690.HK",
+            "asset_name": "Meituan",
+            "price": 71.4,
+            "mentions_10d": 1,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.153,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 62.85,
+            "resistance": 73.4,
+            "pred_close_next": 71.2,
+            "pred_ret_pct": -0.28
+          },
+          {
+            "exchange": "HKEX",
+            "ticker": "9988.HK",
+            "asset_name": "Alibaba Group",
+            "price": 83.65,
+            "mentions_10d": 0,
+            "sources_used": 0,
+            "news_10d": 8,
+            "sentiment": 0.875,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 80.3,
+            "resistance": 89.3,
+            "pred_close_next": 83.09,
+            "pred_ret_pct": -0.66
+          },
+          {
+            "exchange": "KRX",
+            "ticker": "005380.KS",
+            "asset_name": "Hyundai Motor",
+            "price": 326500.0,
+            "mentions_10d": 100,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.277,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 315333.33,
+            "resistance": 337833.33,
+            "pred_close_next": 322924.99,
+            "pred_ret_pct": -1.09
+          },
+          {
+            "exchange": "KRX",
+            "ticker": "035420.KS",
+            "asset_name": "NAVER",
+            "price": 158500.0,
+            "mentions_10d": 100,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.207,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 156933.33,
+            "resistance": 160633.33,
+            "pred_close_next": 158356.32,
+            "pred_ret_pct": -0.09
+          },
+          {
+            "exchange": "KRX",
+            "ticker": "005930.KS",
+            "asset_name": "Samsung Electronics",
+            "price": 183700.0,
+            "mentions_10d": 100,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.196,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 181866.67,
+            "resistance": 185266.67,
+            "pred_close_next": 182071.17,
+            "pred_ret_pct": -0.89
+          },
+          {
+            "exchange": "KRX",
+            "ticker": "000660.KS",
+            "asset_name": "SK Hynix",
+            "price": 1178000.0,
+            "mentions_10d": 100,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.135,
+            "direction": "BULLISH",
+            "position": "FLAT",
+            "support": 1163333.33,
+            "resistance": 1200333.33,
+            "pred_close_next": 1177240.42,
+            "pred_ret_pct": -0.06
+          },
+          {
+            "exchange": "KRX",
+            "ticker": "035720.KS",
+            "asset_name": "Kakao",
+            "price": 30900.0,
+            "mentions_10d": 3,
+            "sources_used": 1,
+            "news_10d": 8,
+            "sentiment": 0.058,
+            "direction": "NEUTRAL",
+            "position": "FLAT",
+            "support": 30566.67,
+            "resistance": 31416.67,
+            "pred_close_next": 30842.41,
+            "pred_ret_pct": -0.19
+          }
+        ]
+      }
+    }
+  ]
+}
