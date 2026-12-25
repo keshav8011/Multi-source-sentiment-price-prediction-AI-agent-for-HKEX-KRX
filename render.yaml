@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hkex-krx-sentiment-agent
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: ALLOW_RETRAIN
+        value: "false"
+      - key: APIFY_TOKEN
+        sync: false
+      - key: EXA_API_KEY
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
